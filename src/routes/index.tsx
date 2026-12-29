@@ -36,6 +36,7 @@ function Dashboard() {
     { to: "/clusters", icon: Network, title: "Content Clusters", desc: "1 pillar + 10 supporting articles." },
     { to: "/linking", icon: Link2, title: "Internal Linking", desc: "Anchor text + linking reasons." },
     { to: "/local", icon: MapPin, title: "Local SEO", desc: "City + service landing copy & FAQs." },
+    { to: "/analysis", icon: Search, title: "SEO Analysis", desc: "Audit settings, goals, and keyword context." },
     { to: "/strategy", icon: CalendarDays, title: "Content Strategy", desc: "30-day prioritized calendar." },
   ];
 
@@ -129,6 +130,9 @@ function Dashboard() {
           <CardDescription>Your latest AI-generated SEO assets.</CardDescription>
         </CardHeader>
         <CardContent>
+          {stats.generations.length === 0 && (
+            <p className="py-3 text-sm text-muted-foreground">Nothing generated yet.</p>
+          )}
           <ul className="divide-y">
             {stats.generations.map((g) => (
               <li key={g.id} className="flex items-center justify-between py-3">

@@ -9,43 +9,39 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as StrategyRouteImport } from './routes/strategy'
-import { Route as PackRouteImport } from './routes/pack'
-import { Route as LocalRouteImport } from './routes/local'
-import { Route as LinkingRouteImport } from './routes/linking'
-import { Route as KeywordsRouteImport } from './routes/keywords'
-import { Route as ClustersRouteImport } from './routes/clusters'
-import { Route as BlogRouteImport } from './routes/blog'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AnalysisRouteImport } from './routes/analysis'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AuthBackup20261226RouteImport } from './routes/auth-backup-20261226'
+import { Route as BlogRouteImport } from './routes/blog'
+import { Route as ClustersRouteImport } from './routes/clusters'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
+import { Route as KeywordsRouteImport } from './routes/keywords'
+import { Route as LinkingRouteImport } from './routes/linking'
+import { Route as LocalRouteImport } from './routes/local'
+import { Route as PackRouteImport } from './routes/pack'
+import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as StrategyRouteImport } from './routes/strategy'
 
-const StrategyRoute = StrategyRouteImport.update({
-  id: '/strategy',
-  path: '/strategy',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PackRoute = PackRouteImport.update({
-  id: '/pack',
-  path: '/pack',
+const AnalysisRoute = AnalysisRouteImport.update({
+  id: '/analysis',
+  path: '/analysis',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LocalRoute = LocalRouteImport.update({
-  id: '/local',
-  path: '/local',
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LinkingRoute = LinkingRouteImport.update({
-  id: '/linking',
-  path: '/linking',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const KeywordsRoute = KeywordsRouteImport.update({
-  id: '/keywords',
-  path: '/keywords',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ClustersRoute = ClustersRouteImport.update({
-  id: '/clusters',
-  path: '/clusters',
+const AuthBackup20261226Route = AuthBackup20261226RouteImport.update({
+  id: '/auth-backup-20261226',
+  path: '/auth-backup-20261226',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogRoute = BlogRouteImport.update({
@@ -53,129 +49,197 @@ const BlogRoute = BlogRouteImport.update({
   path: '/blog',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const ClustersRoute = ClustersRouteImport.update({
+  id: '/clusters',
+  path: '/clusters',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KeywordsRoute = KeywordsRouteImport.update({
+  id: '/keywords',
+  path: '/keywords',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LinkingRoute = LinkingRouteImport.update({
+  id: '/linking',
+  path: '/linking',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocalRoute = LocalRouteImport.update({
+  id: '/local',
+  path: '/local',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PackRoute = PackRouteImport.update({
+  id: '/pack',
+  path: '/pack',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StrategyRoute = StrategyRouteImport.update({
+  id: '/strategy',
+  path: '/strategy',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/analysis': typeof AnalysisRoute
+  '/auth': typeof AuthRoute
+  '/auth-backup-20261226': typeof AuthBackup20261226Route
   '/blog': typeof BlogRoute
   '/clusters': typeof ClustersRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/keywords': typeof KeywordsRoute
   '/linking': typeof LinkingRoute
   '/local': typeof LocalRoute
   '/pack': typeof PackRoute
+  '/profile': typeof ProfileRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/strategy': typeof StrategyRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/analysis': typeof AnalysisRoute
+  '/auth': typeof AuthRoute
+  '/auth-backup-20261226': typeof AuthBackup20261226Route
   '/blog': typeof BlogRoute
   '/clusters': typeof ClustersRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/keywords': typeof KeywordsRoute
   '/linking': typeof LinkingRoute
   '/local': typeof LocalRoute
   '/pack': typeof PackRoute
+  '/profile': typeof ProfileRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/strategy': typeof StrategyRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/analysis': typeof AnalysisRoute
+  '/auth': typeof AuthRoute
+  '/auth-backup-20261226': typeof AuthBackup20261226Route
   '/blog': typeof BlogRoute
   '/clusters': typeof ClustersRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/keywords': typeof KeywordsRoute
   '/linking': typeof LinkingRoute
   '/local': typeof LocalRoute
   '/pack': typeof PackRoute
+  '/profile': typeof ProfileRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/strategy': typeof StrategyRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/analysis'
+    | '/auth'
+    | '/auth-backup-20261226'
     | '/blog'
     | '/clusters'
+    | '/forgot-password'
     | '/keywords'
     | '/linking'
     | '/local'
     | '/pack'
+    | '/profile'
+    | '/reset-password'
     | '/strategy'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/analysis'
+    | '/auth'
+    | '/auth-backup-20261226'
     | '/blog'
     | '/clusters'
+    | '/forgot-password'
     | '/keywords'
     | '/linking'
     | '/local'
     | '/pack'
+    | '/profile'
+    | '/reset-password'
     | '/strategy'
   id:
     | '__root__'
     | '/'
+    | '/analysis'
+    | '/auth'
+    | '/auth-backup-20261226'
     | '/blog'
     | '/clusters'
+    | '/forgot-password'
     | '/keywords'
     | '/linking'
     | '/local'
     | '/pack'
+    | '/profile'
+    | '/reset-password'
     | '/strategy'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AnalysisRoute: typeof AnalysisRoute
+  AuthRoute: typeof AuthRoute
+  AuthBackup20261226Route: typeof AuthBackup20261226Route
   BlogRoute: typeof BlogRoute
   ClustersRoute: typeof ClustersRoute
+  ForgotPasswordRoute: typeof ForgotPasswordRoute
   KeywordsRoute: typeof KeywordsRoute
   LinkingRoute: typeof LinkingRoute
   LocalRoute: typeof LocalRoute
   PackRoute: typeof PackRoute
+  ProfileRoute: typeof ProfileRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   StrategyRoute: typeof StrategyRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/strategy': {
-      id: '/strategy'
-      path: '/strategy'
-      fullPath: '/strategy'
-      preLoaderRoute: typeof StrategyRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/pack': {
-      id: '/pack'
-      path: '/pack'
-      fullPath: '/pack'
-      preLoaderRoute: typeof PackRouteImport
+    '/analysis': {
+      id: '/analysis'
+      path: '/analysis'
+      fullPath: '/analysis'
+      preLoaderRoute: typeof AnalysisRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/local': {
-      id: '/local'
-      path: '/local'
-      fullPath: '/local'
-      preLoaderRoute: typeof LocalRouteImport
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/linking': {
-      id: '/linking'
-      path: '/linking'
-      fullPath: '/linking'
-      preLoaderRoute: typeof LinkingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/keywords': {
-      id: '/keywords'
-      path: '/keywords'
-      fullPath: '/keywords'
-      preLoaderRoute: typeof KeywordsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/clusters': {
-      id: '/clusters'
-      path: '/clusters'
-      fullPath: '/clusters'
-      preLoaderRoute: typeof ClustersRouteImport
+    '/auth-backup-20261226': {
+      id: '/auth-backup-20261226'
+      path: '/auth-backup-20261226'
+      fullPath: '/auth-backup-20261226'
+      preLoaderRoute: typeof AuthBackup20261226RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog': {
@@ -185,11 +249,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/clusters': {
+      id: '/clusters'
+      path: '/clusters'
+      fullPath: '/clusters'
+      preLoaderRoute: typeof ClustersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/forgot-password': {
+      id: '/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/keywords': {
+      id: '/keywords'
+      path: '/keywords'
+      fullPath: '/keywords'
+      preLoaderRoute: typeof KeywordsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/linking': {
+      id: '/linking'
+      path: '/linking'
+      fullPath: '/linking'
+      preLoaderRoute: typeof LinkingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/local': {
+      id: '/local'
+      path: '/local'
+      fullPath: '/local'
+      preLoaderRoute: typeof LocalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pack': {
+      id: '/pack'
+      path: '/pack'
+      fullPath: '/pack'
+      preLoaderRoute: typeof PackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/strategy': {
+      id: '/strategy'
+      path: '/strategy'
+      fullPath: '/strategy'
+      preLoaderRoute: typeof StrategyRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -197,12 +317,18 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AnalysisRoute: AnalysisRoute,
+  AuthRoute: AuthRoute,
+  AuthBackup20261226Route: AuthBackup20261226Route,
   BlogRoute: BlogRoute,
   ClustersRoute: ClustersRoute,
+  ForgotPasswordRoute: ForgotPasswordRoute,
   KeywordsRoute: KeywordsRoute,
   LinkingRoute: LinkingRoute,
   LocalRoute: LocalRoute,
   PackRoute: PackRoute,
+  ProfileRoute: ProfileRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   StrategyRoute: StrategyRoute,
 }
 export const routeTree = rootRouteImport

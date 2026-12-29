@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { InputForm } from "@/components/seo/InputForm";
 import { GenerateSkeleton } from "@/components/seo/GenerateSkeleton";
@@ -8,9 +7,12 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import { generateKeywords, type BlogInput, type KeywordRow } from "@/lib/mock-seo";
-import { useAppState, trackGeneration } from "@/lib/seo-store";
+import type { BlogInput, KeywordRow } from "@/lib/mock-seo";
+import { generateKeywords } from "@/lib/api/example.functions";
+import { useGenerator, trackGeneration } from "@/lib/seo-store";
+import { SavedResults } from "@/components/seo/SavedResults";
 import { Search } from "lucide-react";
+import { toast } from "sonner";
 import { motion } from "framer-motion";
 
 export const Route = createFileRoute("/keywords")({
@@ -32,28 +34,44 @@ const intentColors: Record<string, string> = {
 };
 
 function KeywordsPage() {
-  const { input } = useAppState();
-  const [rows, setRows] = useState<KeywordRow[] | null>(null);
-  const [loading, setLoading] = useState(false);
+  const {
+    result: rows,
+    loading,
+    ready,
+    generate,
+  } = useGenerator<KeywordRow[]>("keywords");
 
   const run = async (i: BlogInput) => {
-    setLoading(true);
-    setRows(null);
-    await new Promise((r) => setTimeout(r, 700));
-    const r = generateKeywords(i);
-    setRows(r);
-    trackGeneration("Keywords", `${i.topic} — ${r.length} keywords`, { keywords: r.length });
-    setLoading(false);
+    try {
+      const r = await generate(
+        () => generateKeywords({ data: i }),
+        i,
+        (v) => ({ type: "Keywords", title: `${i.topic} — ${v.length} keywords`, counts: { keywords: v.length } }),
+      );
+
+      if (r) {
+        trackGeneration("Keywords", `${i.topic} — ${r.length} keywords`, {
+          keywords: r.length,
+        });
+      }
+    } catch (error) {
+      console.error("Keyword generation failed:", error);
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : "Failed to generate keywords. Please try again.",
+      );
+    }
   };
 
   return (
     <AppLayout title="Keyword Intent Mapping" subtitle="Primary, secondary, and long-tail keywords with intent">
       <div className="grid gap-6 lg:grid-cols-[380px,1fr]">
-        <InputForm initial={input} onGenerate={run} loading={loading} cta="Map Keywords" />
+        <InputForm onGenerate={run} loading={loading} cta="Map Keywords" />
 
         <div className="space-y-6">
           {loading && <GenerateSkeleton />}
-          {!loading && !rows && (
+          {ready && !loading && !rows && (
             <Card className="shadow-card">
               <CardContent className="flex flex-col items-center justify-center py-16 text-center text-muted-foreground">
                 <Search className="mb-3 h-10 w-10 opacity-40" />
@@ -128,6 +146,7 @@ function KeywordsPage() {
           )}
         </div>
       </div>
+      <SavedResults generator="keywords" />
     </AppLayout>
   );
 }

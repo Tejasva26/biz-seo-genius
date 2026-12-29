@@ -1,6 +1,11 @@
+
 // Mock AI generators producing realistic SEO content. Deterministic-ish with light randomness.
 
-export type Intent = "Informational" | "Commercial" | "Transactional" | "Navigational";
+export type Intent =
+  | "Informational"
+  | "Commercial"
+  | "Transactional"
+  | "Navigational";
 
 export interface BlogInput {
   businessName: string;
@@ -9,6 +14,7 @@ export interface BlogInput {
   audience: string;
   location: string;
   topic: string;
+  wordCount?: number; // requested blog length
 }
 
 export interface BlogOutline {
@@ -17,6 +23,7 @@ export interface BlogOutline {
   slug: string;
   h1: string;
   wordCount: number;
+  requestedWords?: number; // set only if the exact length was missed
   sections: { h2: string; h3: string[] }[];
   faqs: string[];
   cta: string;
@@ -43,6 +50,7 @@ export function generateOutline(input: BlogInput): BlogOutline {
   const loc = input.location ? ` in ${input.location}` : "";
   const h1 = `The Complete Guide to ${topic}${loc} for ${input.audience || "Modern Businesses"} (${new Date().getFullYear()})`;
   const seoTitle = `${topic}${loc}: A Practical Guide by ${input.businessName || "Experts"}`;
+
   return {
     seoTitle: seoTitle.slice(0, 60),
     metaDescription: `Discover how ${input.businessName || "industry leaders"} use ${topic.toLowerCase()} to grow ${input.industry || "your business"}${loc}. Actionable tips, frameworks, and ${input.product || "services"}.`.slice(0, 158),
@@ -60,23 +68,35 @@ export function generateOutline(input: BlogInput): BlogOutline {
       },
       {
         h2: `Core Principles of ${topic}`,
-        h3: [`Foundational frameworks`, `Tools and platforms`, `Process workflows`],
+        h3: [
+          "Foundational frameworks",
+          "Tools and platforms",
+          "Process workflows",
+        ],
       },
       {
-        h2: `Step-by-Step Implementation`,
+        h2: "Step-by-Step Implementation",
         h3: [
-          `Step 1: Audit your current setup`,
-          `Step 2: Define clear KPIs`,
-          `Step 3: Execute and iterate`,
+          "Step 1: Audit your current setup",
+          "Step 2: Define clear KPIs",
+          "Step 3: Execute and iterate",
         ],
       },
       {
         h2: `${topic} for ${input.audience || "Growing Brands"}`,
-        h3: [`Local strategies${loc}`, `Scaling beyond launch`, `Case studies and results`],
+        h3: [
+          `Local strategies${loc}`,
+          "Scaling beyond launch",
+          "Case studies and results",
+        ],
       },
       {
-        h2: `Mistakes to Avoid`,
-        h3: [`Over-automation`, `Ignoring intent`, `Skipping measurement`],
+        h2: "Mistakes to Avoid",
+        h3: [
+          "Over-automation",
+          "Ignoring intent",
+          "Skipping measurement",
+        ],
       },
     ],
     faqs: [
@@ -94,6 +114,7 @@ export function generateArticle(input: BlogInput): BlogArticle {
   const outline = generateOutline(input);
   const biz = input.businessName || "our team";
   const loc = input.location || "your city";
+
   return {
     ...outline,
     intro: `In today's competitive ${input.industry || "marketplace"}, mastering ${input.topic.toLowerCase()} is no longer optional — it's essential. ${input.audience || "Modern brands"} that invest in a deliberate ${input.topic.toLowerCase()} strategy consistently outperform competitors who treat it as an afterthought. In this in-depth guide, ${biz} unpacks every framework, tool, and tactic we use to help clients${loc ? ` across ${loc}` : ""} achieve sustainable, search-driven growth with ${input.product || "our services"}.`,
@@ -125,18 +146,90 @@ export function generateKeywords(input: BlogInput): KeywordRow[] {
   const t = input.topic.toLowerCase();
   const loc = input.location || "";
   const biz = (input.businessName || "brand").toLowerCase();
+
   const rows: KeywordRow[] = [
-    { keyword: t, type: "Primary", intent: "Informational", reason: "Broad topical anchor for the cluster.", volume: 12100, difficulty: 62 },
-    { keyword: `${t} guide`, type: "Primary", intent: "Informational", reason: "Top-of-funnel research intent.", volume: 5400, difficulty: 48 },
-    { keyword: `best ${t}`, type: "Secondary", intent: "Commercial", reason: "Comparison stage, evaluating options.", volume: 2900, difficulty: 55 },
-    { keyword: `${t} services`, type: "Secondary", intent: "Commercial", reason: "Considering a provider.", volume: 1900, difficulty: 51 },
-    { keyword: `${t} agency ${loc}`.trim(), type: "Secondary", intent: "Transactional", reason: "Location-qualified buyer intent.", volume: 880, difficulty: 38 },
-    { keyword: `hire ${t} expert`, type: "Long-tail", intent: "Transactional", reason: "High intent to purchase.", volume: 320, difficulty: 28 },
-    { keyword: `how to do ${t} for small business`, type: "Long-tail", intent: "Informational", reason: "Persona-specific how-to.", volume: 480, difficulty: 22 },
-    { keyword: `${t} pricing ${loc}`.trim(), type: "Long-tail", intent: "Commercial", reason: "Late-stage cost research.", volume: 210, difficulty: 25 },
-    { keyword: `${biz} ${t}`, type: "Long-tail", intent: "Navigational", reason: "Brand + topic lookup.", volume: 90, difficulty: 12 },
-    { keyword: `${t} checklist`, type: "Long-tail", intent: "Informational", reason: "Practical resource intent.", volume: 720, difficulty: 30 },
+    {
+      keyword: t,
+      type: "Primary",
+      intent: "Informational",
+      reason: "Broad topical anchor for the cluster.",
+      volume: 12100,
+      difficulty: 62,
+    },
+    {
+      keyword: `${t} guide`,
+      type: "Primary",
+      intent: "Informational",
+      reason: "Top-of-funnel research intent.",
+      volume: 5400,
+      difficulty: 48,
+    },
+    {
+      keyword: `best ${t}`,
+      type: "Secondary",
+      intent: "Commercial",
+      reason: "Comparison stage, evaluating options.",
+      volume: 2900,
+      difficulty: 55,
+    },
+    {
+      keyword: `${t} services`,
+      type: "Secondary",
+      intent: "Commercial",
+      reason: "Considering a provider.",
+      volume: 1900,
+      difficulty: 51,
+    },
+    {
+      keyword: `${t} agency ${loc}`.trim(),
+      type: "Secondary",
+      intent: "Transactional",
+      reason: "Location-qualified buyer intent.",
+      volume: 880,
+      difficulty: 38,
+    },
+    {
+      keyword: `hire ${t} expert`,
+      type: "Long-tail",
+      intent: "Transactional",
+      reason: "High intent to purchase.",
+      volume: 320,
+      difficulty: 28,
+    },
+    {
+      keyword: `how to do ${t} for small business`,
+      type: "Long-tail",
+      intent: "Informational",
+      reason: "Persona-specific how-to.",
+      volume: 480,
+      difficulty: 22,
+    },
+    {
+      keyword: `${t} pricing ${loc}`.trim(),
+      type: "Long-tail",
+      intent: "Commercial",
+      reason: "Late-stage cost research.",
+      volume: 210,
+      difficulty: 25,
+    },
+    {
+      keyword: `${biz} ${t}`,
+      type: "Long-tail",
+      intent: "Navigational",
+      reason: "Brand + topic lookup.",
+      volume: 90,
+      difficulty: 12,
+    },
+    {
+      keyword: `${t} checklist`,
+      type: "Long-tail",
+      intent: "Informational",
+      reason: "Practical resource intent.",
+      volume: 720,
+      difficulty: 30,
+    },
   ];
+
   return rows.filter((r) => r.keyword.length > 0);
 }
 
@@ -153,6 +246,7 @@ export interface ContentCluster {
 
 export function generateCluster(input: BlogInput): ContentCluster {
   const t = input.topic;
+
   return {
     pillar: {
       title: `The Ultimate ${t} Pillar Guide for ${input.industry || "Business"}`,
@@ -160,16 +254,56 @@ export function generateCluster(input: BlogInput): ContentCluster {
       description: `Comprehensive pillar page covering every facet of ${t.toLowerCase()} — definitions, frameworks, tools, case studies, and FAQs. Acts as the authority hub all supporting articles link to.`,
     },
     supporting: [
-      { title: `What Is ${t}? A Beginner's Introduction`, keyword: `what is ${t.toLowerCase()}`, intent: "Informational" },
-      { title: `${t} vs Traditional Methods: A 2025 Comparison`, keyword: `${t.toLowerCase()} comparison`, intent: "Commercial" },
-      { title: `Top 10 ${t} Tools for ${input.audience || "Marketers"}`, keyword: `best ${t.toLowerCase()} tools`, intent: "Commercial" },
-      { title: `How to Build a ${t} Strategy from Scratch`, keyword: `${t.toLowerCase()} strategy`, intent: "Informational" },
-      { title: `${t} Pricing: What Should You Budget?`, keyword: `${t.toLowerCase()} cost`, intent: "Commercial" },
-      { title: `${t} Case Study: 3x Growth in 90 Days`, keyword: `${t.toLowerCase()} case study`, intent: "Informational" },
-      { title: `Common ${t} Mistakes (and How to Avoid Them)`, keyword: `${t.toLowerCase()} mistakes`, intent: "Informational" },
-      { title: `Hire a ${t} Expert: What to Look For`, keyword: `hire ${t.toLowerCase()} expert`, intent: "Transactional" },
-      { title: `${t} for ${input.location || "Local Businesses"}`, keyword: `${t.toLowerCase()} ${input.location || "local"}`, intent: "Transactional" },
-      { title: `The Future of ${t}: Trends to Watch`, keyword: `${t.toLowerCase()} trends`, intent: "Informational" },
+      {
+        title: `What Is ${t}? A Beginner's Introduction`,
+        keyword: `what is ${t.toLowerCase()}`,
+        intent: "Informational",
+      },
+      {
+        title: `${t} vs Traditional Methods: A 2025 Comparison`,
+        keyword: `${t.toLowerCase()} comparison`,
+        intent: "Commercial",
+      },
+      {
+        title: `Top 10 ${t} Tools for ${input.audience || "Marketers"}`,
+        keyword: `best ${t.toLowerCase()} tools`,
+        intent: "Commercial",
+      },
+      {
+        title: `How to Build a ${t} Strategy from Scratch`,
+        keyword: `${t.toLowerCase()} strategy`,
+        intent: "Informational",
+      },
+      {
+        title: `${t} Pricing: What Should You Budget?`,
+        keyword: `${t.toLowerCase()} cost`,
+        intent: "Commercial",
+      },
+      {
+        title: `${t} Case Study: 3x Growth in 90 Days`,
+        keyword: `${t.toLowerCase()} case study`,
+        intent: "Informational",
+      },
+      {
+        title: `Common ${t} Mistakes (and How to Avoid Them)`,
+        keyword: `${t.toLowerCase()} mistakes`,
+        intent: "Informational",
+      },
+      {
+        title: `Hire a ${t} Expert: What to Look For`,
+        keyword: `hire ${t.toLowerCase()} expert`,
+        intent: "Transactional",
+      },
+      {
+        title: `${t} for ${input.location || "Local Businesses"}`,
+        keyword: `${t.toLowerCase()} ${input.location || "local"}`,
+        intent: "Transactional",
+      },
+      {
+        title: `The Future of ${t}: Trends to Watch`,
+        keyword: `${t.toLowerCase()} trends`,
+        intent: "Informational",
+      },
     ],
   };
 }
@@ -183,22 +317,27 @@ export interface LinkSuggestion {
 
 export function generateLinks(cluster: ContentCluster): LinkSuggestion[] {
   const links: LinkSuggestion[] = [];
+
   cluster.supporting.forEach((s) => {
     links.push({
       source: s.title,
       target: cluster.pillar.title,
       anchor: cluster.pillar.keyword,
-      reason: "Reinforces pillar authority and passes topical relevance back to the hub.",
+      reason:
+        "Reinforces pillar authority and passes topical relevance back to the hub.",
     });
   });
+
   for (let i = 0; i < cluster.supporting.length - 1; i++) {
     links.push({
       source: cluster.supporting[i].title,
       target: cluster.supporting[i + 1].title,
       anchor: cluster.supporting[i + 1].keyword,
-      reason: "Lateral link to related sub-topic — keeps users on the cluster journey.",
+      reason:
+        "Lateral link to related sub-topic — keeps users on the cluster journey.",
     });
   }
+
   return links;
 }
 
@@ -219,15 +358,31 @@ export interface LocalSeoPack {
 
 export function generateLocalSeo(input: LocalSeoInput): LocalSeoPack {
   const biz = input.businessName || "Our Team";
+
   return {
     title: `Best ${input.service} in ${input.city}, ${input.state} | ${biz}`,
     landingCopy: `Looking for the best ${input.service.toLowerCase()} in ${input.city}? ${biz} is the trusted ${input.service.toLowerCase()} partner for businesses across ${input.city}, ${input.state} and the wider ${input.country} region. With years of local expertise, transparent pricing, and a track record of measurable results, we help ${input.city}-based brands grow faster than they ever thought possible. From strategy to execution, our ${input.city} team treats every client like a long-term partner — not a number on a spreadsheet.`,
-    metaDescription: `Top-rated ${input.service.toLowerCase()} in ${input.city}, ${input.state}. ${biz} delivers proven, locally-focused results. Free consultation available.`.slice(0, 158),
+    metaDescription: `Top-rated ${input.service.toLowerCase()} in ${input.city}, ${input.state}. ${biz} delivers proven, locally-focused results. Free consultation available.`.slice(
+      0,
+      158,
+    ),
     faqs: [
-      { q: `Do you offer ${input.service.toLowerCase()} in ${input.city}?`, a: `Yes — ${biz} serves clients across ${input.city} and the surrounding ${input.state} area with dedicated local support.` },
-      { q: `How much does ${input.service.toLowerCase()} cost in ${input.city}?`, a: `Pricing depends on scope, but most ${input.city} clients invest between $500 and $5,000 per month. We offer transparent, flexible packages.` },
-      { q: `Why choose a local ${input.city} provider?`, a: `Local providers understand the ${input.city} market, customer behavior, and competitive landscape better than out-of-region agencies.` },
-      { q: `How fast can we get started?`, a: `Most ${input.city} engagements kick off within 5–7 business days of the initial strategy call.` },
+      {
+        q: `Do you offer ${input.service.toLowerCase()} in ${input.city}?`,
+        a: `Yes — ${biz} serves clients across ${input.city} and the surrounding ${input.state} area with dedicated local support.`,
+      },
+      {
+        q: `How much does ${input.service.toLowerCase()} cost in ${input.city}?`,
+        a: `Pricing depends on scope, but most ${input.city} clients invest between $500 and $5,000 per month. We offer transparent, flexible packages.`,
+      },
+      {
+        q: `Why choose a local ${input.city} provider?`,
+        a: `Local providers understand the ${input.city} market, customer behavior, and competitive landscape better than out-of-region agencies.`,
+      },
+      {
+        q: "How fast can we get started?",
+        a: `Most ${input.city} engagements kick off within 5–7 business days of the initial strategy call.`,
+      },
     ],
   };
 }
@@ -244,14 +399,33 @@ export interface ContentCalendarRow {
 export function generateCalendar(input: BlogInput): ContentCalendarRow[] {
   const t = input.topic;
   const cluster = generateCluster(input);
-  const titles = [cluster.pillar.title, ...cluster.supporting.map((s) => s.title)];
-  const intents: Intent[] = ["Informational", "Commercial", "Transactional", "Navigational"];
-  const priorities: ("High" | "Medium" | "Low")[] = ["High", "High", "Medium", "Medium", "Low"];
+  const titles = [
+    cluster.pillar.title,
+    ...cluster.supporting.map((s) => s.title),
+  ];
+
+  const intents: Intent[] = [
+    "Informational",
+    "Commercial",
+    "Transactional",
+    "Navigational",
+  ];
+
+  const priorities: ("High" | "Medium" | "Low")[] = [
+    "High",
+    "High",
+    "Medium",
+    "Medium",
+    "Low",
+  ];
+
   const rows: ContentCalendarRow[] = [];
   const start = new Date();
+
   for (let d = 1; d <= 30; d++) {
     const date = new Date(start);
     date.setDate(start.getDate() + (d - 1));
+
     rows.push({
       day: d,
       date: date.toISOString().slice(0, 10),
@@ -261,14 +435,17 @@ export function generateCalendar(input: BlogInput): ContentCalendarRow[] {
       priority: priorities[d % priorities.length],
     });
   }
+
   return rows;
 }
 
+// Fresh sessions start with empty fields.
+// Examples are displayed as placeholders in InputForm.tsx.
 export const DEFAULT_INPUT: BlogInput = {
-  businessName: "BrightPath Digital",
-  industry: "Digital Marketing",
-  product: "SEO & Content Strategy Services",
-  audience: "Growth-stage B2B SaaS founders",
-  location: "Mumbai",
-  topic: "AI-Powered SEO",
+  businessName: "",
+  industry: "",
+  product: "",
+  audience: "",
+  location: "",
+  topic: "",
 };
