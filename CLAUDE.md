@@ -1,8 +1,8 @@
-# CLAUDE.md
+﻿# CLAUDE.md
 
 ## Project Overview
 
-Biz SEO Genius is an AI-powered SEO tool designed to help businesses
+RankForge AI is an AI-powered SEO tool designed to help businesses
 generate SEO-focused content and improve their online presence.
 
 ## Technology Stack

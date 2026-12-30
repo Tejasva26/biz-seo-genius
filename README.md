@@ -1,4 +1,4 @@
-﻿# Biz SEO Genius
+# RankForge AI
 
 An AI-powered SEO platform designed to help businesses plan, create, analyze, and improve their search engine optimization strategy.
 
@@ -10,7 +10,7 @@ An AI-powered SEO platform designed to help businesses plan, create, analyze, an
 
 ## Overview
 
-Biz SEO Genius brings essential SEO workflows together in one application. It combines AI-assisted content generation, keyword research, content planning, and SEO recommendations with business profile management.
+RankForge AI brings essential SEO workflows together in one application. It combines AI-assisted content generation, keyword research, content planning, and SEO recommendations with business profile management.
 
 The platform is built to make SEO workflows more accessible while giving users structured outputs they can review, refine, and use in their content strategy.
 
@@ -244,7 +244,7 @@ biz-seo-genius/
 
 AI-generated content can contain inaccuracies, unsupported claims, or unsuitable recommendations.
 
-Biz SEO Genius includes validation and review stages intended to improve the quality and consistency of generated blog content.
+RankForge AI includes validation and review stages intended to improve the quality and consistency of generated blog content.
 
 However:
 
@@ -283,4 +283,4 @@ See the [LICENSE](LICENSE) file for licensing information.
 
 ---
 
-**Biz SEO Genius** — Bringing AI-powered SEO workflows together.
+**RankForge AI** — Bringing AI-powered SEO workflows together.
