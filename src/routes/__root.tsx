@@ -1,4 +1,4 @@
-import { Toaster } from "@/components/ui/sonner";
+﻿import { Toaster } from "@/components/ui/sonner";
 import { useAuth } from "../lib/auth-context";
 import { AuthProvider } from "../lib/auth-context";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -101,16 +101,16 @@ export const Route =
       meta: [
         { charSet: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale=1" },
-       { title: "Biz SEO Genius" },
+       { title: "RankForge AI" },
         {
           name: "description",
-          content: "Lovable Generated Project",
+          content: "AI-powered SEO content generation and optimization platform.",
         },
         { name: "author", content: "Lovable" },
         { property: "og:title", content: "Lovable App" },
         {
           property: "og:description",
-          content: "Lovable Generated Project",
+          content: "AI-powered SEO content generation and optimization platform.",
         },
         { property: "og:type", content: "website" },
         { name: "twitter:card", content: "summary" },
@@ -269,3 +269,5 @@ function RootComponent() {
     </QueryClientProvider>
   );
 }
+
+
