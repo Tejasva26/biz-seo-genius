@@ -10,9 +10,9 @@ An AI-powered SEO platform designed to help businesses plan, create, analyze, an
 
 ## Overview
 
-RankForge AI brings essential SEO workflows together in one application. It combines AI-assisted content generation, keyword research, content planning, and SEO recommendations with business profile management.
+RankForge AI brings essential SEO workflows together in one application. It combines AI-assisted content generation, keyword research, content planning, SEO recommendations, and business profile management.
 
-The platform is built to make SEO workflows more accessible while giving users structured outputs they can review, refine, and use in their content strategy.
+The platform uses Google Gemini for AI-powered workflows and Firebase for authentication and business profile data. Users receive structured outputs that they can review, refine, and use in their content strategy.
 
 ## Features
 
@@ -26,7 +26,7 @@ The platform is built to make SEO workflows more accessible while giving users s
 
 ### Keyword Research
 - Generate relevant keyword ideas.
-- Explore keyword opportunities for a business and its target audience.
+- Explore keyword opportunities based on business information and target audiences.
 - Organize keyword research into actionable content ideas.
 
 ### Keyword Clustering
@@ -35,7 +35,7 @@ The platform is built to make SEO workflows more accessible while giving users s
 
 ### Internal Linking
 - Generate internal linking suggestions.
-- Organize related content opportunities.
+- Identify related content opportunities.
 
 ### Local SEO
 - Generate location-oriented SEO recommendations.
@@ -46,13 +46,13 @@ The platform is built to make SEO workflows more accessible while giving users s
 
 ### SEO Content Pack
 - Organize SEO outputs into a consolidated content workflow.
-- Export supported content formats.
+- Export supported content formats, including PDF, DOCX, and HTML.
 
 ### Business Profile and Authentication
 - Firebase Email/Password authentication.
 - Business profile management.
 - Firebase integration for profile and application data.
-- Session and saved-result functionality.
+- Saved profile and application functionality.
 
 ---
 
@@ -82,6 +82,12 @@ The platform is built to make SEO workflows more accessible while giving users s
 
 The application uses a modular structure that separates user-interface components, application routes, server-side functionality, and AI generation logic.
 
+### AI Integration
+
+Google Gemini is integrated through server-side functionality maintained in `src/lib/gemini.server.ts`.
+
+The Gemini API key is read from the server environment using `GEMINI_API_KEY` and should never be exposed through client-side code.
+
 The blog generation workflow is organized into dedicated modules:
 
 - `src/lib/blog/prompt.ts` — Blog generation prompts.
@@ -91,9 +97,13 @@ The blog generation workflow is organized into dedicated modules:
 - `src/lib/blog/article.ts` — Article processing.
 - `src/lib/blog/text.ts` — Text utilities.
 
-The server-side Gemini integration is maintained in `src/lib/gemini.server.ts`.
+Zod schemas and validation help enforce expected data structures for supported workflows.
 
-This modular design makes the blog workflow easier to test, maintain, and improve.
+### Firebase Integration
+
+Firebase Authentication supports user authentication, while Cloud Firestore provides data storage for supported application functionality, including business profile management.
+
+This modular design helps keep application functionality maintainable and easier to test.
 
 ---
 
@@ -101,29 +111,29 @@ This modular design makes the blog workflow easier to test, maintain, and improv
 
 ### Prerequisites
 
-- Node.js (20 LTS or a compatible version supported by the project dependencies).
+- Node.js 20 LTS or a compatible version supported by the project dependencies.
 - npm.
-- A Firebase project for authentication and data services.
+- A Firebase project with the required Authentication and Firestore configuration.
 - A Google Gemini API key for AI generation.
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/Tejasva26/biz-seo-genius.git
 cd biz-seo-genius
 ```
 
-### 2. Install dependencies
+### 2. Install Dependencies
 
 ```bash
 npm ci
 ```
 
-### 3. Configure environment variables
+### 3. Configure Environment Variables
 
 Create a `.env.local` file in the project root.
 
-Add the following variables with values from your own Firebase and Gemini projects:
+Add the following variables using values from your own Firebase and Gemini projects:
 
 ```env
 # Google Gemini
@@ -138,11 +148,11 @@ VITE_FIREBASE_MESSAGING_SENDER_ID=your_firebase_messaging_sender_id
 VITE_FIREBASE_APP_ID=your_firebase_app_id
 ```
 
-Keep real credentials private. Never commit `.env.local` or expose server-side secrets in client-side code.
+Keep real credentials private. Never commit `.env.local` or expose server-side API keys in client-side code.
 
-Additional environment variables should only be configured if required by the relevant application functionality and deployment environment.
+The `VITE_FIREBASE_*` values are Firebase client configuration values. Configure appropriate Firebase Authentication settings and Firestore security rules for your project.
 
-### 4. Start the development server
+### 4. Start the Development Server
 
 ```bash
 npm run dev
@@ -166,7 +176,7 @@ Open the local URL printed by Vite in your terminal.
 | `npm run typecheck` | Run TypeScript checks |
 | `npm run eval:blog` | Run live blog evaluation tests |
 
-### Run tests
+### Run the Main Checks
 
 ```bash
 npm run test
@@ -181,62 +191,106 @@ The live blog evaluation command may require a configured Gemini API key and can
 npm run eval:blog
 ```
 
+Use this command intentionally because it may consume Gemini API quota.
+
 ---
 
 ## Deployment
 
-The application is configured for deployment using Vercel and its supported build infrastructure.
+The application uses Vite and Nitro for its build and server infrastructure.
 
-### Vercel deployment
+The deployment preset is selected using the `DEPLOY_TARGET` environment variable.
+
+**Important:** The default target in `vite.config.ts` is Cloudflare. For Vercel deployment, explicitly configure the Vercel target.
+
+### Vercel Deployment
 
 1. Import the GitHub repository into Vercel.
 2. Select the appropriate production and preview branches.
 3. Configure the required environment variables in Vercel Project Settings.
-4. Ensure the Gemini API key is configured as a server-side environment variable.
-5. Configure Firebase environment variables for the deployed application.
-6. Use the project's production build command:
+4. Set the following environment variable:
 
-```bash
+   ```env
+   DEPLOY_TARGET=vercel
+   ```
+
+5. Configure `GEMINI_API_KEY` as a server-side environment variable.
+6. Configure the required `VITE_FIREBASE_*` values.
+7. Use the production build command:
+
+   ```bash
+   npm run build
+   ```
+
+8. Deploy the application and verify its routes and functionality.
+
+For preview deployments, configure the required environment variables for the Preview environment as well.
+
+### Local Vercel-Target Build
+
+To build locally using the Vercel Nitro preset in Windows PowerShell:
+
+```powershell
+$env:DEPLOY_TARGET = "vercel"
 npm run build
 ```
-
-7. Deploy and verify the application.
-
-For preview deployments, configure the necessary environment variables for the Preview environment as well.
 
 ---
 
 ## Project Structure
 
-```text
-biz-seo-genius/
-├── docs/
-│   └── blog-evaluation.md
-├── src/
-│   ├── components/
-│   │   ├── layout/
-│   │   ├── profile/
-│   │   ├── seo/
-│   │   └── ui/
-│   ├── lib/
-│   │   ├── blog/
-│   │   ├── api/
-│   │   ├── auth-context.tsx
-│   │   ├── firebase.ts
-│   │   ├── gemini.server.ts
-│   │   ├── schemas.ts
-│   │   └── seo-store.ts
-│   ├── routes/
-│   ├── styles.css
-│   └── routeTree.gen.ts
-├── tests/
-├── package.json
-├── package-lock.json
-├── tsconfig.json
-├── vite.config.ts
-├── vitest.config.ts
-└── vercel.json
+rankforge-ai/
+|-- docs/
+|   `-- blog-evaluation.md
+|-- src/
+|   |-- components/
+|   |   |-- layout/
+|   |   |-- profile/
+|   |   |-- seo/
+|   |   `-- ui/
+|   |-- lib/
+|   |   |-- blog/
+|   |   |-- api/
+|   |   |-- auth-context.tsx
+|   |   |-- firebase.ts
+|   |   |-- gemini.server.ts
+|   |   |-- schemas.ts
+|   |   `-- seo-store.ts
+|   |-- routes/
+|   |-- styles.css
+|   `-- routeTree.gen.ts
+|-- tests/
+|-- package.json
+|-- package-lock.json
+|-- tsconfig.json
+|-- vite.config.ts
+|-- vitest.config.ts
+`-- vercel.json
+---
+
+## Testing and Quality Assurance
+
+The project includes automated tests using Vitest and TypeScript checks.
+
+Run the available checks with:
+
+```bash
+npm run test
+npm run typecheck
+npm run lint
+npm run build
 ```
+
+Additional quality assurance should cover:
+
+- Authentication and business profile workflows.
+- AI generation success and failure states.
+- Input validation and unexpected responses.
+- Keyboard navigation and visible focus states.
+- Responsive layouts across desktop, tablet, and mobile.
+- Production deployment and environment configuration.
+
+Accessibility and performance should be evaluated using tools such as Lighthouse, axe, or WAVE. Report results from actual test runs rather than assumed results.
 
 ---
 
@@ -252,6 +306,7 @@ However:
 - Business-specific facts should be verified.
 - SEO recommendations should be evaluated in their business context.
 - AI-generated output should not be treated as a guarantee of search-engine rankings.
+- AI service availability and response quality may vary.
 
 ---
 
@@ -259,9 +314,43 @@ However:
 
 - Keep API keys and server-side credentials private.
 - Do not commit local environment files.
+- Keep the Gemini API key on the server.
 - Configure Firebase Authentication and Firestore security rules appropriately.
 - Validate server-side inputs.
 - Review deployment environment variables before publishing.
+- Avoid logging sensitive credentials or personal information.
+
+---
+
+## Limitations and Future Improvements
+
+Potential areas for further development include:
+
+- Expanded automated end-to-end testing.
+- Additional accessibility and performance audits.
+- Improved AI response monitoring and evaluation.
+- More comprehensive error reporting and recovery.
+- Further improvements to SEO analysis and content recommendations.
+
+AI-generated recommendations depend on the information supplied and the availability of the configured AI service. They should be treated as assistance rather than guaranteed SEO outcomes.
+
+---
+
+## Deployment Verification Checklist
+
+Before considering a deployment complete:
+
+- [ ] Confirm the production build succeeds.
+- [ ] Confirm the deployment uses the correct Nitro preset.
+- [ ] Verify required environment variables are configured.
+- [ ] Verify authentication and business profile functionality.
+- [ ] Test important AI-powered workflows.
+- [ ] Check error handling and failure states.
+- [ ] Verify responsive layouts and keyboard navigation.
+- [ ] Check the production URL and important routes.
+- [ ] Review deployment logs for unexpected errors.
+
+If a deployment introduces a critical issue, use the hosting provider's deployment history to investigate and roll back to a previously working deployment when appropriate.
 
 ---
 
